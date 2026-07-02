@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{postname}}{% endblock %}
+{% block styled %}
+<link rel="stylesheet" href="{% static "blog/detailedstyle.css" %}">
+{% endblock %}
+{% block content %}
+{% if commentform.errors %}
+<p class="erroralert">form need to filled correctly please try again <br><a href="#comment_area">fix now</a></p>
+{% endif %}
+<section>
+    <div class="detailed-head-card">
+        <div class="titlecard">
+            <h1>{{postdetail.title|title}}</h1>
+                {% for p in postdetail.tags.all %}
+                <span class="tag">#{{ p.caption }}</span>
+                {% endfor %}
+                <form class="read" action="{% url "ReadLater" postdetail.slug %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">
+                        {% if postdetail.slug in readlaterlist %}
+                        Remove from ReadLater
+                        {% else %}
+                        ReadLater
+                        {% endif %}
+                  </button>
+              </form>
+        </div>
+        <div class="addressblock">
+            {% comment %} <img src="https://picsum.photos/seed/{{ postdetail.image }}/300/200" alt="postimage"> {% endcomment %}
+            <img class="postimg" src="{{ postdetail.image.url }}" alt="postimg">
+            <address><a href="mailto:{{postdetail.author.email}}" title="email me">{{postdetail.author}}</a></address>
+            <p>Last updated at {{postdetail.date|date:"D,d.M.Y"}}</p>
+        </div>
+    </div>
+    <div class="summary-card">
+        <p class="detailedpara">{{postdetail.content|linebreaks}}</p>
+    </div>
+    <div id="comment_area">
+        <div class="comment_section">
+                <h2>comments({{postcomment|length}})</h2>
+                <div class="comments">
+                    {% for pc in postcomment %}
+                    <h5>@{{pc.commenter_name}}</h5>
+                    <p>{{pc.comment}}</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="comment_form">
+                <h5>Add Comment</h5>
+                <form action="{% url "addcomments" postdetail.slug %}" method="post">
+                    {% csrf_token %}
+                    {% for form in commentform  %}
+                    <div class="form-control {% if form.errors %} errors {% endif %}">
+                        {{form.label_tag}}
+                        {{form}}
+                        {{form.errors}}
+                    </div>
+                    {% endfor %}
+                    <button type="submit">Post</button>
+                </form>
+            </div>
+    </div>
+</section>
+{% endblock %}

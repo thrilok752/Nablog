@@ -1,0 +1,44 @@
+
+.readcard{
+	margin: 0 30%;
+	background-color: aliceblue;
+	box-shadow: 0px 1px 15px rgb(104, 103, 103);
+	border-radius: 20px;
+	padding: 5px;
+
+}
+.readcard a{
+	display: block;
+	margin: 5px;
+	padding: 10px;
+    color: brown;
+	text-align: center;
+	background-color: rgb(167, 191, 211);
+	text-decoration: none;
+	border-radius: 5px;
+	width: 290px;
+
+}
+.readcard a:hover{
+	background-color: rgb(124, 140, 153);
+	border: 2px solid  rgb(67, 75, 81);
+	color: whitesmoke;
+
+
+}
+.readcard ul{
+	padding-left: 0;
+}
+.readcard ul li{
+	list-style: none;
+	margin: 0 auto;
+	width: fit-content;
+	padding-bottom:5px;
+}
+
+.readcard #alert{
+    text-align: center;
+    font-size: larger;
+    font-weight: bold;
+    color:crimson;
+}

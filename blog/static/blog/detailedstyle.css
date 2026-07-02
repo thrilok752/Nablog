@@ -1,0 +1,169 @@
+.detailed-head-card{
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(4, 4, 148);
+    color: white;
+    border-radius:15px;
+    padding: 20px 40px;
+	margin: 30px 200px;
+    box-shadow: 0px 1px 15px rgb(104, 103, 103);
+}
+
+.read button{
+    border: 2px solid white;
+    background-color: rgba(0, 0, 255, 0.527);
+    color:aliceblue;
+    margin-top:15px;
+    padding: 5px;
+}
+
+.tag{
+    border-radius: 10px;
+    padding: 5px;
+    width: fit-content;
+    background: whitesmoke;
+    color: rgb(4, 4, 148);
+}
+
+.addressblock{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content:right;
+}
+address,.addressblock p{
+    text-align: right;
+    margin: 0;
+    font-size: small;
+
+
+
+}
+.addressblock img{
+    border: 3px solid white;
+	transform: rotate(5deg);
+	border-radius: 10px;
+	padding: 5px;
+	height: 110px;
+	width: 110px;
+	background-color:coral;
+	margin: 20px 0;
+    margin-left: 50px;
+}
+
+.summary-card{
+    border-radius:15px;
+    padding: 8px;
+	margin: 0 200px;
+    margin-bottom: 20px;
+    box-shadow: 0px 1px 15px rgb(104, 103, 103);
+    overflow-wrap: anywhere;
+}
+.detailed-head-card h1{
+    font-size:64px;
+    font-weight:600;
+}
+.titlecard h1{
+    margin-bottom: 15px;
+}
+
+address a{
+    color: white;
+    text-decoration: none;
+}
+#comment_area{
+    display: flex;
+    gap: 20px;
+    padding: 8px;
+    margin: 0 200px;
+    margin-bottom: 20px;
+}
+.comment_section,.comment_form{
+    border-radius:15px;
+    padding: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0px 1px 15px rgb(104, 103, 103);
+}
+
+.comment_form{
+    margin-bottom: 20px;
+    padding: 5px;
+    height: 400px;
+    width: 30%;
+
+}
+
+.comment_form input,.comment_form textarea{
+    display: block;
+    border-radius: 15px;
+    margin: 10px 0;
+}
+
+.comment_form h5{
+    text-align: center;
+    color: brown;
+    font-weight: bold;
+}
+
+.comment_section{
+    width:70%;
+    height: 400px;
+    padding:5px;
+}
+.comment_form button{
+    width: 50px;
+    background-color: rgb(209, 140, 50);
+    color: brown;
+    border-radius: 5px;
+}
+
+.comment_form button:hover{
+    background-color:  rgb(117, 79, 30);
+    color: aliceblue;
+    box-shadow: 0px 1px 7px rgb(62, 48, 16);
+}
+.comments{
+    height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+}
+.comment_form form{
+    margin:2px;
+    /* border: 2px solid black; */
+
+}
+
+.comments p,.comments h5{
+    margin: 0;
+}
+.comments p{
+    padding-left:10px;
+    margin-bottom: 5px;
+    font-size: larger;
+    border-bottom: 2px solid rgb(77, 20, 20);
+}
+.comments h5{
+    background-color: #eee;
+padding: 4px 10px;
+border-radius: 20px;
+font-size: 0.8rem;
+display: inline-block;
+}
+
+.errors input,.error textarea,.erroralert{
+    background-color: rgba(247, 0, 0, 0.486);
+    border: 2px solid red;
+
+}
+.errors{
+    color:red;
+}
+.errorlist{
+    list-style: none;
+    padding-left: 0;
+}
+.erroralert{
+
+    margin: 0 200px;
+    margin-top:10px;
+}

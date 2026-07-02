@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}home{% endblock %}
+{% block styled %}
+<link rel="stylesheet" href="{% static "blog/style.css" %}">
+{% endblock %}
+
+{% block profile %}
+<section class="profile-section">
+    <div class="profile-content">
+    <div class="nameimg">
+        <img src="{% static "blog/images/profile.png" %}" alt="profileiamg">
+        <h1>ALBUS MANIO KRUNALL</h1>  
+    </div>
+    <p>hai iam new bloger support me and like my blog</p>
+</div>
+</section>
+{% endblock profile %}
+
+{% block content %}
+<section class="main-content">
+<div class="postcards">
+    <h2>My Latest Posts</h2>
+    <div class="cardshome">
+        {% for d in last3post %}
+        <a class="cards" href="{% url "detailed_post" d.slug %}">
+            {% comment %} <img class="postimg" src="https://picsum.photos/seed/{{ d.image }}/300/200" alt="postimg"> {% endcomment %}
+            <img class="postimg" src="{{ d.image.url }}" alt="postimg">
+            <h3>{{d.title|title}}</h3>
+            <p>{{d.excerpt}}</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+</section>
+{% endblock %}

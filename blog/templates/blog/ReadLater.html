@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ReadLaterPosts{% endblock %}
+{% block styled %}
+<link rel="stylesheet" href="{% static "blog/readlater.css" %}">
+{% endblock %}
+{% block content %}
+<section class="all-post-section">
+<h2>Your Read Later Posts</h2>
+<div class="readcard">
+{% if readlater_posts %}
+    <ul>
+        {% for d in readlater_posts  %}
+        <li>
+            <a href="{% url "detailed_post" d.slug %}">
+                <h3>{{d.title|title}}</h3>
+            </a>
+        </li>
+       {% endfor %}
+    </ul>
+{% else %}
+<h3 id="alert">No Saved Posts yet</h3>
+{% endif %}
+</div>
+</section>
+{% endblock %}

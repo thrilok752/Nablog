@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}allposts{% endblock %}
+{% block styled %}
+<link rel="stylesheet" href="{% static "blog/style.css" %}">
+{% endblock %}
+
+{% block content %}
+<section class="all-post-section">
+<h2>All My Posts</h2>
+<div class="card">
+{% for d in all_posts  %}
+    <a href="{% url "detailed_post" d.slug %}">
+    {% comment %} <img src="https://picsum.photos/seed/{{ d.image }}/300/200" alt="postimg"> {% endcomment %}
+    <img class="postimg" src="{{ d.image.url }}" alt="postimg">
+    <h3>{{d.title|title}}</h3>
+    <p>{{d.excerpt}}</p>
+    <form class="read" action="{% url "ReadLater" d.slug %}" method="post">
+        {% csrf_token %}
+    <button type="submit">
+    {% if d.slug in readlaterlist %}
+        <img class="icon" src="{% static "blog/images/read.png" %}" alt="readlater" title="remove from readlater">
+    {% else %}
+       <img class="icon" src="{% static "blog/images/unread.png" %}" alt="unreadalter" title="save it">
+    {% endif %}
+    </button>
+    </form>
+</a>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

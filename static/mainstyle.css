@@ -1,0 +1,120 @@
+html {
+	font-family: "Times New Roman", Times, serif;
+}
+body {
+	margin: 0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+main{
+    flex: 1;
+	background-color: rgb(221, 219, 219);
+}
+.webtitle {
+	width: fit-content;
+    text-decoration: none;
+}
+.head h1{
+    color: aliceblue;
+}
+
+.head {
+    background-color: blue;
+	display: flex;
+	justify-content: space-between;
+	margin: 0 70px;
+}
+/* .main-content div {
+	background-color: rgb(226, 138, 138);
+	border-radius: 10px;
+	padding: 30px;
+} */
+
+h2 {
+	color: rgb(86, 5, 5);
+	padding: 15px;
+	text-align: center;
+	margin: 10px auto;
+	width: fit-content;
+}
+.main-content .postcards {
+	margin: 0 auto;
+	width: fit-content;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0px 4px 20px black;
+    position: relative;
+    top: -50px;
+}
+.nameimg {
+	display: flex;
+	justify-content: start;
+	flex-wrap: wrap;
+}
+
+.profile-section,header{
+    background-color: blue;
+}
+
+.profile-content {
+	width: fit-content;
+	margin-left: 100px;
+	width: 30%;
+    height: 250px;
+    color: aliceblue;
+}
+
+.nameimg h1 {
+	margin-left: 40px;
+	font-size: 35px;
+	font-weight: 100;
+	width: 250px;
+}
+
+.profile-content p {
+	font-size: 20px;
+	font-weight: 100;
+}
+
+.nameimg img {
+	border: 3px solid white;
+	transform: rotate(-5deg);
+	border-radius: 15px;
+	padding: 5px;
+	height: 100px;
+	width: 100px;
+	background-color:coral;
+	margin-top: 20px;
+}
+
+.apost {
+	text-decoration: none;
+	border: 2px double saddlebrown;
+	border-radius: 0 0 10px 10px;
+}
+
+.head .apost{
+    margin:auto 0;
+    text-decoration: none;
+    color: aliceblue;
+    border: none;
+    font-size: x-large;
+}
+.apost:hover {
+	background-color: rgb(0, 0, 178);
+	color: aliceblue;
+}
+footer,footer ul{
+    height:100%;
+    background-color: chocolate;
+    text-align: center;
+    padding: 30px;
+	list-style: none;
+
+}
+
+button{
+	cursor: pointer;
+}
